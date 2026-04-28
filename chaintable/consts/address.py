@@ -1,0 +1,2 @@
+ADDR_ZERO = '0x0000000000000000000000000000000000000000'
+ADDR_EEEE = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
