@@ -1,4 +1,10 @@
-__all__ = ['hash_md5', 'chunked', 'is_hexstr', 'is_digitstr']
+import re
+import itertools
+
+
+__all__ = ['hash_md5', 'chunked', 'is_hexstr', 'is_digitstr', 'is_address']
+
+_LOWER_HEX_ADDRESS_REGEXP = re.compile(r'0x[0-9a-f]{40}')
 
 
 def hash_md5(*strings: str):
@@ -10,7 +16,6 @@ def hash_md5(*strings: str):
 
 
 def chunked(iterable, size):
-    import itertools
     if size < 1:
         raise ValueError(f'size should be >= 1, got {size}')
 
@@ -23,7 +28,6 @@ def chunked(iterable, size):
 
 
 def is_hexstr(s: str, bytes_len=None):
-    import re
     if isinstance(bytes_len, int) and bytes_len > 0:
         hex_len = bytes_len * 2
         return isinstance(s, str) and bool(re.compile(rf'0x[\da-fA-F]{{{hex_len}}}').fullmatch(s))
@@ -37,3 +41,9 @@ def is_digitstr(s: str):
         return True
     except:
         return False
+
+
+def is_address(value):
+    if not isinstance(value, str):
+        return False
+    return _LOWER_HEX_ADDRESS_REGEXP.fullmatch(value) is not None
