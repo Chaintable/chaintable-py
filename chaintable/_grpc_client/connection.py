@@ -1,11 +1,8 @@
 """securenvar gRPC channel / stub factory.
 
-Path: SDK --UDS--> notebook execution proxy --TCP--> securenvar. The proxy is a single
-gRPC server on one socket shared with blockdb / blockx / leafage; it dispatches by method
-path, so no routing metadata is needed. account-id is injected by the proxy and cannot be
-set by SDK callers.
-
-Proxy-only: raises when PROXY_SOCKET_PATH is unset (same as blockdb-py / blockx-py / leafage-py).
+Path: SDK --UDS--> execution proxy --TCP--> securenvar. One socket, shared with
+blockdb / blockx / leafage; the proxy routes by method path and injects account-id,
+so callers send none. Raises when PROXY_SOCKET_PATH is unset.
 """
 import os
 from functools import lru_cache
