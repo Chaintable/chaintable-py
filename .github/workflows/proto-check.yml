@@ -1,0 +1,33 @@
+name: proto-check
+
+# Stubs under chaintable/_grpc_client/_pb/ are checked in and not regenerated at install time.
+# This job regenerates them and fails if the result differs from what was committed, so an
+# edit to securenvar.proto without a matching `make proto` is caught.
+# grpcio-tools is pinned to 1.70.0 (the generator version); a different version drifts the output.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  proto-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install "grpcio-tools==1.70.0"
+
+      - run: make proto
+
+      - name: Verify committed stubs are up to date
+        run: |
+          if ! git diff --quiet -- chaintable/_grpc_client/_pb; then
+            echo "::error::Generated gRPC stubs are stale. Run 'make proto' and commit chaintable/_grpc_client/_pb/."
+            git diff -- chaintable/_grpc_client/_pb
+            exit 1
+          fi

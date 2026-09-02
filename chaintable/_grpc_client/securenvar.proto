@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package securenvar;
+
+option go_package = "github.com/Chaintable/securenvar/api";
+
+// GetEnv-only subset of Chaintable/securenvar api/api.proto (package / service / method /
+// field numbers kept identical for wire and routing compatibility).
+// Set/Unset/List are the admin plane (chaintable-api); the execution proxy does not expose them.
+service SecureEnvironmentVariable {
+    rpc GetEnv(GetEnvRequest) returns (GetEnvResponse);
+}
+
+message GetEnvRequest {
+    string key = 1;
+}
+
+message GetEnvResponse {
+    string value = 1;
+}
