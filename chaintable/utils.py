@@ -2,9 +2,10 @@ import re
 import itertools
 
 
-__all__ = ['hash_md5', 'chunked', 'is_hexstr', 'is_digitstr', 'is_address']
+__all__ = ['hash_md5', 'chunked', 'is_hexstr', 'is_digitstr', 'is_address', 'get_static_url']
 
 _LOWER_HEX_ADDRESS_REGEXP = re.compile(r'0x[0-9a-f]{40}')
+_STATIC_URL_BASE = 'https://static.chaintable.com'
 
 
 def hash_md5(*strings: str):
@@ -47,3 +48,10 @@ def is_address(value):
     if not isinstance(value, str):
         return False
     return _LOWER_HEX_ADDRESS_REGEXP.fullmatch(value) is not None
+
+
+def get_static_url(path):
+    """Return a full static URL, preserving HTTP(S) URLs and empty values."""
+    if not path or path.lower().startswith(('https://', 'http://')):
+        return path
+    return f'{_STATIC_URL_BASE}/{path.lstrip("/")}'
