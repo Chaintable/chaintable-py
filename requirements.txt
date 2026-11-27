@@ -1,3 +1,4 @@
-# Used only by chaintable.variables (gRPC to securenvar); the rest is stdlib-only.
+# gRPC to the execution proxy: chaintable.variables (securenvar) and chaintable.opensearch
+# (collections). The rest is stdlib-only.
 grpcio>=1.70
 protobuf>=5.29
