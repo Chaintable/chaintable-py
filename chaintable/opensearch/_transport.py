@@ -32,29 +32,34 @@ def _stub():
 
 def _pb():
     import chaintable._grpc_client  # noqa: F401  puts the generated modules on sys.path
-    import collection_pb2
+    import search_pb2
 
-    return collection_pb2
+    return search_pb2
 
 
 def search(collection_id: str, body: bytes) -> bytes:
-    req = _pb().SearchRequest(collection_id=collection_id, body=body)
-    return _stub().Search(req, timeout=_timeout()).body
+    req = _pb().SearchRequest(collection_id=collection_id, json=body)
+    return _stub().Search(req, timeout=_timeout()).json
 
 
 def count(collection_id: str, body: bytes) -> bytes:
-    req = _pb().CountRequest(collection_id=collection_id, body=body)
-    return _stub().Count(req, timeout=_timeout()).body
+    req = _pb().CountRequest(collection_id=collection_id, json=body)
+    return _stub().Count(req, timeout=_timeout()).json
 
 
 def bulk(collection_id: str, body: bytes, wait: bool) -> bytes:
-    req = _pb().BulkRequest(collection_id=collection_id, body=body, wait=wait)
-    return _stub().Bulk(req, timeout=_timeout()).body
+    if wait:
+        # The proxy's Bulk has no refresh option yet, so there is nothing to wait with.
+        raise NotImplementedError(
+            "wait=True is not supported yet: the proxy cannot refresh after a write. Rows "
+            "become searchable about a second after write() returns.")
+    req = _pb().BulkRequest(collection_id=collection_id, ndjson=body)
+    return _stub().Bulk(req, timeout=_timeout()).json
 
 
 def get_mapping(collection_id: str) -> bytes:
-    req = _pb().GetMappingRequest(collection_id=collection_id)
-    return _stub().GetMapping(req, timeout=_timeout()).body
+    req = _pb().MappingRequest(collection_id=collection_id)
+    return _stub().Mapping(req, timeout=_timeout()).json
 
 
 class CollectionRpcError(grpc.RpcError):

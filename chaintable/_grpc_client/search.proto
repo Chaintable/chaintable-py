@@ -1,0 +1,62 @@
+// Copy of Chaintable/emulator proxy/api/search/v1/search.proto (emulator cec1e44), the Collection
+// (OpenSearch) data plane served by the execution proxy. Apart from this header, keep it
+// identical to the proxy's file.
+
+syntax = "proto3";
+
+package search;
+
+option go_package = "github.com/Chaintable/emulator/proxy/api/search/v1;search";
+
+// Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
+// <space>.<name> and is the name of the collection's index. Every response carries the response
+// body from OpenSearch.
+service Search {
+    // POST /<collection_id>/_search.
+    rpc Search(SearchRequest) returns (SearchResponse);
+    // POST /<collection_id>/_count.
+    rpc Count(CountRequest) returns (CountResponse);
+    // POST /<collection_id>/_bulk.
+    rpc Bulk(BulkRequest) returns (BulkResponse);
+    // GET /<collection_id>/_mapping.
+    rpc Mapping(MappingRequest) returns (MappingResponse);
+}
+
+message SearchRequest {
+    string collection_id = 1;
+    // json is a search body.
+    bytes json = 2;
+}
+
+message SearchResponse {
+    bytes json = 1;
+}
+
+message CountRequest {
+    string collection_id = 1;
+    // json is a count body.
+    bytes json = 2;
+}
+
+message CountResponse {
+    bytes json = 1;
+}
+
+message BulkRequest {
+    string collection_id = 1;
+    // ndjson has each index or delete action on its own line, and each index action followed by
+    // its document on the next line.
+    bytes ndjson = 2;
+}
+
+message BulkResponse {
+    bytes json = 1;
+}
+
+message MappingRequest {
+    string collection_id = 1;
+}
+
+message MappingResponse {
+    bytes json = 1;
+}

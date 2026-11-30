@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import collection_pb2 as collection__pb2
+import search_pb2 as search__pb2
 
 GRPC_GENERATED_VERSION = '1.70.0'
 GRPC_VERSION = grpc.__version__
@@ -18,15 +18,18 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + f' but the generated code in collection_pb2_grpc.py depends on'
+        + f' but the generated code in search_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
 
 
-class CollectionServiceStub(object):
-    """Missing associated documentation comment in .proto file."""
+class SearchStub(object):
+    """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
+    <space>.<name> and is the name of the collection's index. Every response carries the response
+    body from OpenSearch.
+    """
 
     def __init__(self, channel):
         """Constructor.
@@ -35,91 +38,97 @@ class CollectionServiceStub(object):
             channel: A grpc.Channel.
         """
         self.Search = channel.unary_unary(
-                '/chaintable.collection.v1.CollectionService/Search',
-                request_serializer=collection__pb2.SearchRequest.SerializeToString,
-                response_deserializer=collection__pb2.JsonResponse.FromString,
+                '/search.Search/Search',
+                request_serializer=search__pb2.SearchRequest.SerializeToString,
+                response_deserializer=search__pb2.SearchResponse.FromString,
                 _registered_method=True)
         self.Count = channel.unary_unary(
-                '/chaintable.collection.v1.CollectionService/Count',
-                request_serializer=collection__pb2.CountRequest.SerializeToString,
-                response_deserializer=collection__pb2.JsonResponse.FromString,
+                '/search.Search/Count',
+                request_serializer=search__pb2.CountRequest.SerializeToString,
+                response_deserializer=search__pb2.CountResponse.FromString,
                 _registered_method=True)
         self.Bulk = channel.unary_unary(
-                '/chaintable.collection.v1.CollectionService/Bulk',
-                request_serializer=collection__pb2.BulkRequest.SerializeToString,
-                response_deserializer=collection__pb2.JsonResponse.FromString,
+                '/search.Search/Bulk',
+                request_serializer=search__pb2.BulkRequest.SerializeToString,
+                response_deserializer=search__pb2.BulkResponse.FromString,
                 _registered_method=True)
-        self.GetMapping = channel.unary_unary(
-                '/chaintable.collection.v1.CollectionService/GetMapping',
-                request_serializer=collection__pb2.GetMappingRequest.SerializeToString,
-                response_deserializer=collection__pb2.JsonResponse.FromString,
+        self.Mapping = channel.unary_unary(
+                '/search.Search/Mapping',
+                request_serializer=search__pb2.MappingRequest.SerializeToString,
+                response_deserializer=search__pb2.MappingResponse.FromString,
                 _registered_method=True)
 
 
-class CollectionServiceServicer(object):
-    """Missing associated documentation comment in .proto file."""
+class SearchServicer(object):
+    """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
+    <space>.<name> and is the name of the collection's index. Every response carries the response
+    body from OpenSearch.
+    """
 
     def Search(self, request, context):
-        """POST /<index>/_search. The response body is OpenSearch's, unchanged.
+        """POST /<collection_id>/_search.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def Count(self, request, context):
-        """POST /<index>/_count. The response body is OpenSearch's, unchanged.
+        """POST /<collection_id>/_count.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def Bulk(self, request, context):
-        """POST /<index>/_bulk[?refresh=wait_for]. The response body is OpenSearch's, unchanged.
+        """POST /<collection_id>/_bulk.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def GetMapping(self, request, context):
-        """GET /<index>/_mapping. The response body is OpenSearch's, unchanged.
+    def Mapping(self, request, context):
+        """GET /<collection_id>/_mapping.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
 
-def add_CollectionServiceServicer_to_server(servicer, server):
+def add_SearchServicer_to_server(servicer, server):
     rpc_method_handlers = {
             'Search': grpc.unary_unary_rpc_method_handler(
                     servicer.Search,
-                    request_deserializer=collection__pb2.SearchRequest.FromString,
-                    response_serializer=collection__pb2.JsonResponse.SerializeToString,
+                    request_deserializer=search__pb2.SearchRequest.FromString,
+                    response_serializer=search__pb2.SearchResponse.SerializeToString,
             ),
             'Count': grpc.unary_unary_rpc_method_handler(
                     servicer.Count,
-                    request_deserializer=collection__pb2.CountRequest.FromString,
-                    response_serializer=collection__pb2.JsonResponse.SerializeToString,
+                    request_deserializer=search__pb2.CountRequest.FromString,
+                    response_serializer=search__pb2.CountResponse.SerializeToString,
             ),
             'Bulk': grpc.unary_unary_rpc_method_handler(
                     servicer.Bulk,
-                    request_deserializer=collection__pb2.BulkRequest.FromString,
-                    response_serializer=collection__pb2.JsonResponse.SerializeToString,
+                    request_deserializer=search__pb2.BulkRequest.FromString,
+                    response_serializer=search__pb2.BulkResponse.SerializeToString,
             ),
-            'GetMapping': grpc.unary_unary_rpc_method_handler(
-                    servicer.GetMapping,
-                    request_deserializer=collection__pb2.GetMappingRequest.FromString,
-                    response_serializer=collection__pb2.JsonResponse.SerializeToString,
+            'Mapping': grpc.unary_unary_rpc_method_handler(
+                    servicer.Mapping,
+                    request_deserializer=search__pb2.MappingRequest.FromString,
+                    response_serializer=search__pb2.MappingResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
-            'chaintable.collection.v1.CollectionService', rpc_method_handlers)
+            'search.Search', rpc_method_handlers)
     server.add_generic_rpc_handlers((generic_handler,))
-    server.add_registered_method_handlers('chaintable.collection.v1.CollectionService', rpc_method_handlers)
+    server.add_registered_method_handlers('search.Search', rpc_method_handlers)
 
 
  # This class is part of an EXPERIMENTAL API.
-class CollectionService(object):
-    """Missing associated documentation comment in .proto file."""
+class Search(object):
+    """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
+    <space>.<name> and is the name of the collection's index. Every response carries the response
+    body from OpenSearch.
+    """
 
     @staticmethod
     def Search(request,
@@ -135,9 +144,9 @@ class CollectionService(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/chaintable.collection.v1.CollectionService/Search',
-            collection__pb2.SearchRequest.SerializeToString,
-            collection__pb2.JsonResponse.FromString,
+            '/search.Search/Search',
+            search__pb2.SearchRequest.SerializeToString,
+            search__pb2.SearchResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -162,9 +171,9 @@ class CollectionService(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/chaintable.collection.v1.CollectionService/Count',
-            collection__pb2.CountRequest.SerializeToString,
-            collection__pb2.JsonResponse.FromString,
+            '/search.Search/Count',
+            search__pb2.CountRequest.SerializeToString,
+            search__pb2.CountResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -189,9 +198,9 @@ class CollectionService(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/chaintable.collection.v1.CollectionService/Bulk',
-            collection__pb2.BulkRequest.SerializeToString,
-            collection__pb2.JsonResponse.FromString,
+            '/search.Search/Bulk',
+            search__pb2.BulkRequest.SerializeToString,
+            search__pb2.BulkResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -203,7 +212,7 @@ class CollectionService(object):
             _registered_method=True)
 
     @staticmethod
-    def GetMapping(request,
+    def Mapping(request,
             target,
             options=(),
             channel_credentials=None,
@@ -216,9 +225,9 @@ class CollectionService(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/chaintable.collection.v1.CollectionService/GetMapping',
-            collection__pb2.GetMappingRequest.SerializeToString,
-            collection__pb2.JsonResponse.FromString,
+            '/search.Search/Mapping',
+            search__pb2.MappingRequest.SerializeToString,
+            search__pb2.MappingResponse.FromString,
             options,
             channel_credentials,
             insecure,

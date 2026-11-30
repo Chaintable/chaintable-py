@@ -1,4 +1,4 @@
-"""gRPC channel / stub factory (securenvar, collection).
+"""gRPC channel / stub factory (securenvar, search).
 
 Path: SDK --UDS--> execution proxy --TCP--> securenvar. One socket, shared with
 blockdb / blockx / leafage; the proxy routes by method path and injects account-id,
@@ -43,10 +43,10 @@ _COLLECTION_CHANNEL_OPTIONS = [
 def _collection_stub(target):
     import grpc
 
-    import collection_pb2_grpc
+    import search_pb2_grpc
 
     channel = grpc.insecure_channel(target, options=_COLLECTION_CHANNEL_OPTIONS)
-    return collection_pb2_grpc.CollectionServiceStub(channel)
+    return search_pb2_grpc.SearchStub(channel)
 
 
 def collection_stub():

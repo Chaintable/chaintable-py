@@ -112,8 +112,9 @@ class Collection:
     @explained("write")
     def write(self, rows, wait: bool = False) -> None:
         """Write rows, each a dict with an `id` (str or int). A row whose id already exists
-        replaces it whole. `wait=True` returns only once the rows are searchable; otherwise
-        they become searchable within about a second."""
+        replaces it whole. Rows become searchable within about a second. `wait=True`, to return
+        only once they are searchable, needs a proxy refresh option that does not exist yet
+        and raises NotImplementedError before anything is sent."""
         pairs = []
         for i, row in enumerate(rows):
             if not isinstance(row, dict):
