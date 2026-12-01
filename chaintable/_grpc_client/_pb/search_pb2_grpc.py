@@ -28,7 +28,7 @@ if _version_not_supported:
 class SearchStub(object):
     """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
     <space>.<name> and is the name of the collection's index. Every response carries the response
-    body from OpenSearch.
+    body from OpenSearch. A call on a collection that doesn't exist fails with NOT_FOUND.
     """
 
     def __init__(self, channel):
@@ -62,7 +62,7 @@ class SearchStub(object):
 class SearchServicer(object):
     """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
     <space>.<name> and is the name of the collection's index. Every response carries the response
-    body from OpenSearch.
+    body from OpenSearch. A call on a collection that doesn't exist fails with NOT_FOUND.
     """
 
     def Search(self, request, context):
@@ -127,7 +127,7 @@ def add_SearchServicer_to_server(servicer, server):
 class Search(object):
     """Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
     <space>.<name> and is the name of the collection's index. Every response carries the response
-    body from OpenSearch.
+    body from OpenSearch. A call on a collection that doesn't exist fails with NOT_FOUND.
     """
 
     @staticmethod

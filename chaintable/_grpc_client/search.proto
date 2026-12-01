@@ -1,6 +1,6 @@
-// Copy of Chaintable/emulator proxy/api/search/v1/search.proto (emulator 94c441e), the Collection
-// (OpenSearch) data plane served by the execution proxy. Apart from this header, keep it
-// identical to the proxy's file.
+// Copy of Chaintable/emulator proxy/api/search/v1/search.proto (emulator v0.0.70), the
+// Collection (OpenSearch) data plane served by the execution proxy. Apart from this header, keep
+// it identical to the proxy's file.
 
 syntax = "proto3";
 
@@ -10,7 +10,7 @@ option go_package = "github.com/Chaintable/emulator/proxy/api/search/v1;search";
 
 // Search calls the chaintable-search OpenSearch domain on one collection. Every collection_id is
 // <space>.<name> and is the name of the collection's index. Every response carries the response
-// body from OpenSearch.
+// body from OpenSearch. A call on a collection that doesn't exist fails with NOT_FOUND.
 service Search {
     // POST /<collection_id>/_search.
     rpc Search(SearchRequest) returns (SearchResponse);
