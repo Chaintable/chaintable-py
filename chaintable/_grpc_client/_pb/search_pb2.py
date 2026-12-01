@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0csearch.proto\x12\x06search\"4\n\rSearchRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0c\n\x04json\x18\x02 \x01(\x0c\"\x1e\n\x0eSearchResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"3\n\x0c\x43ountRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0c\n\x04json\x18\x02 \x01(\x0c\"\x1d\n\rCountResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"4\n\x0b\x42ulkRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0e\n\x06ndjson\x18\x02 \x01(\x0c\"\x1c\n\x0c\x42ulkResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"\'\n\x0eMappingRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\"\x1f\n\x0fMappingResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\x32\xe6\x01\n\x06Search\x12\x37\n\x06Search\x12\x15.search.SearchRequest\x1a\x16.search.SearchResponse\x12\x34\n\x05\x43ount\x12\x14.search.CountRequest\x1a\x15.search.CountResponse\x12\x31\n\x04\x42ulk\x12\x13.search.BulkRequest\x1a\x14.search.BulkResponse\x12:\n\x07Mapping\x12\x16.search.MappingRequest\x1a\x17.search.MappingResponseB;Z9github.com/Chaintable/emulator/proxy/api/search/v1;searchb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0csearch.proto\x12\x06search\"4\n\rSearchRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0c\n\x04json\x18\x02 \x01(\x0c\"\x1e\n\x0eSearchResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"3\n\x0c\x43ountRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0c\n\x04json\x18\x02 \x01(\x0c\"\x1d\n\rCountResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"N\n\x0b\x42ulkRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\x12\x0e\n\x06ndjson\x18\x02 \x01(\x0c\x12\x18\n\x10wait_for_refresh\x18\x03 \x01(\x08\"\x1c\n\x0c\x42ulkResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\"\'\n\x0eMappingRequest\x12\x15\n\rcollection_id\x18\x01 \x01(\t\"\x1f\n\x0fMappingResponse\x12\x0c\n\x04json\x18\x01 \x01(\x0c\x32\xe6\x01\n\x06Search\x12\x37\n\x06Search\x12\x15.search.SearchRequest\x1a\x16.search.SearchResponse\x12\x34\n\x05\x43ount\x12\x14.search.CountRequest\x1a\x15.search.CountResponse\x12\x31\n\x04\x42ulk\x12\x13.search.BulkRequest\x1a\x14.search.BulkResponse\x12:\n\x07Mapping\x12\x16.search.MappingRequest\x1a\x17.search.MappingResponseB;Z9github.com/Chaintable/emulator/proxy/api/search/v1;searchb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -41,13 +41,13 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_COUNTRESPONSE']._serialized_start=163
   _globals['_COUNTRESPONSE']._serialized_end=192
   _globals['_BULKREQUEST']._serialized_start=194
-  _globals['_BULKREQUEST']._serialized_end=246
-  _globals['_BULKRESPONSE']._serialized_start=248
-  _globals['_BULKRESPONSE']._serialized_end=276
-  _globals['_MAPPINGREQUEST']._serialized_start=278
-  _globals['_MAPPINGREQUEST']._serialized_end=317
-  _globals['_MAPPINGRESPONSE']._serialized_start=319
-  _globals['_MAPPINGRESPONSE']._serialized_end=350
-  _globals['_SEARCH']._serialized_start=353
-  _globals['_SEARCH']._serialized_end=583
+  _globals['_BULKREQUEST']._serialized_end=272
+  _globals['_BULKRESPONSE']._serialized_start=274
+  _globals['_BULKRESPONSE']._serialized_end=302
+  _globals['_MAPPINGREQUEST']._serialized_start=304
+  _globals['_MAPPINGREQUEST']._serialized_end=343
+  _globals['_MAPPINGRESPONSE']._serialized_start=345
+  _globals['_MAPPINGRESPONSE']._serialized_end=376
+  _globals['_SEARCH']._serialized_start=379
+  _globals['_SEARCH']._serialized_end=609
 # @@protoc_insertion_point(module_scope)

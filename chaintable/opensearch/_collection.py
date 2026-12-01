@@ -112,9 +112,8 @@ class Collection:
     @explained("write")
     def write(self, rows, wait: bool = False) -> None:
         """Write rows, each a dict with an `id` (str or int). A row whose id already exists
-        replaces it whole. Rows become searchable within about a second. `wait=True`, to return
-        only once they are searchable, needs a proxy refresh option that does not exist yet
-        and raises NotImplementedError before anything is sent."""
+        replaces it whole. Rows become searchable within about a second; `wait=True` returns
+        only once they are, which takes up to a second longer."""
         pairs = []
         for i, row in enumerate(rows):
             if not isinstance(row, dict):
@@ -138,7 +137,7 @@ class Collection:
 
     @explained("delete")
     def delete(self, ids, wait: bool = False) -> None:
-        """Delete rows by id. Ids that do not exist are ignored."""
+        """Delete rows by id. Ids that do not exist are ignored. `wait` is as for write()."""
         if isinstance(ids, (str, bytes, int)):
             raise TypeError("delete() takes a list of ids, e.g. delete(['eth'])")
         pairs = []
@@ -160,7 +159,10 @@ class Collection:
                 size += n
                 end += 1
             body = b"".join(p for _, p in pairs[start:end])
-            resp = json.loads(_transport.bulk(self.collection_id, body, bool(wait)))
+            # Only the last request waits: a collection has one shard, so the refresh that
+            # shows the last request's rows shows the earlier requests' rows too.
+            last = end == len(pairs)
+            resp = json.loads(_transport.bulk(self.collection_id, body, bool(wait) and last))
             if resp.get("errors"):
                 self._raise_bulk_failures(resp, pairs, start, end, api)
             start = end

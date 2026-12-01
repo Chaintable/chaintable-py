@@ -217,6 +217,15 @@ def test_write_batches_by_request_size(proxy, coll, monkeypatch):
     assert [d["id"] for d in sent[1::2]] == [str(i) for i in range(7)]
 
 
+@pytest.mark.parametrize("wait", [True, False])
+def test_only_the_last_request_waits(proxy, coll, monkeypatch, wait):
+    monkeypatch.setattr(_collection, "MAX_REQUEST_BYTES", 100)
+    coll.write([{"id": str(i), "v": "x" * 20} for i in range(7)], wait=wait)
+    waits = [c[3] for c in proxy.calls]
+    assert len(waits) > 1
+    assert waits == [False] * (len(waits) - 1) + [wait]
+
+
 def test_write_reports_failed_rows(proxy, coll, monkeypatch):
     monkeypatch.setattr(_collection, "MAX_REQUEST_BYTES", 120)
 

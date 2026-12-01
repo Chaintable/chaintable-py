@@ -1,4 +1,4 @@
-// Copy of Chaintable/emulator proxy/api/search/v1/search.proto (emulator cec1e44), the Collection
+// Copy of Chaintable/emulator proxy/api/search/v1/search.proto (emulator 94c441e), the Collection
 // (OpenSearch) data plane served by the execution proxy. Apart from this header, keep it
 // identical to the proxy's file.
 
@@ -47,6 +47,9 @@ message BulkRequest {
     // ndjson has each index or delete action on its own line, and each index action followed by
     // its document on the next line.
     bytes ndjson = 2;
+    // wait_for_refresh makes Bulk return only once the actions are visible to search, after the
+    // index's next periodic refresh (refresh=wait_for). It doesn't force a refresh.
+    bool wait_for_refresh = 3;
 }
 
 message BulkResponse {

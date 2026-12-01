@@ -26,7 +26,8 @@ class Service(search_pb2_grpc.SearchServicer):
         context.abort(grpc.StatusCode.NOT_FOUND, "collection demo.missing not found")
 
     def Bulk(self, request, context):
-        self.requests.append(("Bulk", request.collection_id, request.ndjson))
+        self.requests.append(("Bulk", request.collection_id, request.ndjson,
+                              request.wait_for_refresh))
         return search_pb2.BulkResponse(json=b'{"errors": false, "items": []}')
 
     def Mapping(self, request, context):
@@ -58,16 +59,14 @@ def test_round_trip(service):
 
     coll.write([{"id": "eth"}])
     assert service.requests[-1] == ("Bulk", "demo.tokens",
-                                    b'{"index":{"_id":"eth"}}\n{"id":"eth"}\n')
+                                    b'{"index":{"_id":"eth"}}\n{"id":"eth"}\n', False)
 
 
-def test_wait_is_refused_before_sending(service):
+def test_wait_asks_the_proxy_to_wait_for_refresh(service):
     coll = Collection("demo.tokens")
-    for send in (lambda: coll.write([{"id": "eth"}], wait=True),
-                 lambda: coll.delete(["eth"], wait=True)):
-        with pytest.raises(NotImplementedError, match="wait=True"):
-            send()
-    assert not any(r[0] == "Bulk" for r in service.requests)
+    coll.write([{"id": "eth"}], wait=True)
+    coll.delete(["eth"], wait=True)
+    assert [r[3] for r in service.requests] == [True, True]
 
 
 def test_status_comes_back_explained(service):

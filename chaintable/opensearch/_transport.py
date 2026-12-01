@@ -48,12 +48,7 @@ def count(collection_id: str, body: bytes) -> bytes:
 
 
 def bulk(collection_id: str, body: bytes, wait: bool) -> bytes:
-    if wait:
-        # The proxy's Bulk has no refresh option yet, so there is nothing to wait with.
-        raise NotImplementedError(
-            "wait=True is not supported yet: the proxy cannot refresh after a write. Rows "
-            "become searchable about a second after write() returns.")
-    req = _pb().BulkRequest(collection_id=collection_id, ndjson=body)
+    req = _pb().BulkRequest(collection_id=collection_id, ndjson=body, wait_for_refresh=wait)
     return _stub().Bulk(req, timeout=_timeout()).json
 
 
